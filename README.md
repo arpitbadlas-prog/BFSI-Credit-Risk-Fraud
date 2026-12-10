@@ -93,7 +93,7 @@ Ensure the raw dataset is at `data/raw/Banking_Finance_dataset.csv` before runni
 | 3 | SQL query files | `sql/fraud_eda_queries.sql`, `sql/credit_eda_queries.sql` |
 | 4 | Fraud EDA notebook | `notebooks/02_fraud_data_audit_eda.ipynb` |
 | 5 | Data quality report | `reports/data_quality_report.html` |
-| 6 | EDA charts | `reports/fig_*.png` |
+
 
 ## Data Handling Policy
 
