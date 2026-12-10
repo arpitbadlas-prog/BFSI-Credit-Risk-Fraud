@@ -34,10 +34,11 @@ bfsi-week1/
 │   ├── credit_eda_queries.sql
 │   └── fraud_eda_queries.sql
 ├── reports/
-│   ├── data_quality_report.html
+│   ├── data_quality_report.pdf
 │   ├── data_dictionary.md
 │   ├── week1_problem_statement.md
-│   └── fig_*.png                             # EDA charts
+|   |-- week1_problem_statement.pdf
+│  
 ├── src/
 │   └── data_checks.py
 ├── requirements.txt
@@ -92,8 +93,8 @@ Ensure the raw dataset is at `data/raw/Banking_Finance_dataset.csv` before runni
 | 2 | Data dictionary | `reports/data_dictionary.md` |
 | 3 | SQL query files | `sql/fraud_eda_queries.sql`, `sql/credit_eda_queries.sql` |
 | 4 | Fraud EDA notebook | `notebooks/02_fraud_data_audit_eda.ipynb` |
-| 5 | Data quality report | `reports/data_quality_report.html` |
-| 6 | EDA charts | `reports/fig_*.png` |
+| 5 | Data quality report | `reports/data_quality_report.pdf |
+
 
 ## Data Handling Policy
 
