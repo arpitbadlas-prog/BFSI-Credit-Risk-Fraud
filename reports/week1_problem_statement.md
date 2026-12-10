@@ -1,6 +1,5 @@
 # Week 1 Problem Statement
 **Programme:** Professional Program in Data Science, Machine Learning, AI & GenAI  
-**Organisation:** E&ICT Academy, IIT Roorkee with The IoT Academy  
 **Week:** 1 of 6 — Problem Framing, Data Audit, SQL & EDA
 
 ---
