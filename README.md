@@ -1,7 +1,6 @@
 # BFSI Week 1 — Credit Risk Scoring & Fraud Detection
 
-**Programme:** Professional Program in Data Science, ML, AI & GenAI  
-**Organisation:** E&ICT Academy, IIT Roorkee with The IoT Academy  
+**Programme:** Professional Program in Data Science, ML, AI & GenAI   
 **Week:** 1 of 6 — Problem Framing, Data Audit, SQL & EDA
 
 ---
