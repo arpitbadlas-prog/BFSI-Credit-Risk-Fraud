@@ -23,7 +23,7 @@ Both tracks are developed in parallel and kept fully independent — the credit 
 | Fraud Detection | `Banking_Finance_dataset.csv` (PaySim) | 6,362,620 | `isFraud` |
 | Credit Risk | `cs-training.csv` (Give Me Some Credit) | 150,000 | `SeriousDlqin2yrs` |
 
-> ⚠️ Raw data files are **not committed** to this repository. Place them in `data/raw/` locally.
+
 
 ---
 
