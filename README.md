@@ -240,6 +240,18 @@ jupyter lab
 |---|---|---|
 | `notebooks/03_credit_features_validation.ipynb` | Credit features, pipeline, split validation | `cs-training.csv` in `data/raw/` |
 | `notebooks/04_fraud_features_validation.ipynb` | Fraud features, history validation, split stats | `Banking_Finance_dataset.csv` in `data/raw/` |
+| `notebooks/05_credit_modeling.ipynb` | Week 3 credit modeling, calibration, policy, SHAP & fairness | `cs-training.csv` in `data/raw/` |
+
+---
+
+## Week 3 — Credit Risk Modeling Summary
+
+- **Module:** `src/credit_scoring.py` (`WOE`, `to_points`, `ranking_metrics`, `risk_bands`, `policy_eval`, `fairness_by_age`)
+- **Models compared on `X_sel` (10,000 rows):** Dummy (`0.5000` AUC), Logistic Regression (`0.8540` AUC), WoE Scorecard (`0.8283` AUC), Random Forest (`0.8651` AUC), XGBoost (`0.8655` AUC — selected champion)
+- **Calibration (`X_cal` → `X_pol`):** Platt sigmoid (`0.04911` Brier) selected over raw (`0.04912`) and isotonic (`0.04915`)
+- **Frozen `X_test` (30,000 rows, evaluated once):** ROC-AUC `0.8635`, Gini `0.7270`, KS `0.5759`, PR-AUC `0.3881`, AP `0.3884`, Brier `0.0494`
+- **Saved bundle:** `models/credit_model.joblib`
+- **Reports & plots:** `reports/week3/` and `reports/Week3_Progress_Report_Arpit_Badlas.docx`
 
 ---
 
