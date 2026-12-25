@@ -1,16 +1,17 @@
 # BFSI — Credit Risk Scoring & Fraud Detection
 
 **Programme:** Professional Program in Data Science, ML, AI & GenAI  
-**Week:** 2 of 6 — Feature Engineering, Leakage Control & Validation Design
+**Week:** 3 of 6 — Credit Risk Modeling, Calibration, Policy & Explainability
 
 ---
 
 ## Project Overview
 
-This repository contains the Week 1 and Week 2 deliverables for the BFSI applied data science internship.
+This repository contains the Week 1, Week 2, and Week 3 deliverables for the BFSI applied data science internship.
 
 - **Week 1** covered problem framing, data auditing, SQL queries and EDA.
-- **Week 2** builds on that foundation: stateless feature engineering, a no-leakage preprocessing pipeline, reproducible train/validation/test splits, and a formal validation design note.
+- **Week 2** built stateless feature engineering, a no-leakage preprocessing pipeline, reproducible train/validation/test splits, and a formal validation design note.
+- **Week 3** completes the Credit Risk Modeling track: training and comparing Logistic Regression, a Weight-of-Evidence (WoE) scorecard, Random Forest, and XGBoost; calibrating probabilities; simulating an expected-loss approval cutoff; generating SHAP reason codes; auditing fairness by age band; and evaluating the frozen bundle once on the held-out test set.
 
 Both tracks are developed in parallel and kept fully independent — the credit and fraud datasets are never joined.
 
@@ -35,14 +36,19 @@ bfsi-week1/
 │   ├── raw/                              # local only — do not commit raw data
 │   └── processed/                        # SQLite database (auto-generated)
 ├── models/
+│   ├── credit_model.joblib               # frozen Week 3 XGBoost + Platt calibrator
 │   ├── credit_preprocessor.joblib        # fitted credit pipeline (Week 2)
 │   └── fraud_preprocessor.joblib         # fitted fraud pipeline (Week 2)
 ├── notebooks/
 │   ├── 02_fraud_data_audit_eda.ipynb     # Week 1 — Fraud EDA
 │   ├── 02_fraud_data_audit_eda_executed.ipynb
 │   ├── 03_credit_features_validation.ipynb  # Week 2 — Credit feature validation
-│   └── 04_fraud_features_validation.ipynb   # Week 2 — Fraud feature validation
+│   ├── 04_fraud_features_validation.ipynb   # Week 2 — Fraud feature validation
+│   └── 05_credit_modeling.ipynb             # Week 3 — Credit modeling, calibration & SHAP
 ├── reports/
+│   ├── week3/
+│   │   └── week3_credit_modeling_report.md  # Week 3 — evaluation, policy, SHAP & fairness
+│   ├── Week3_Progress_Report_Arpit_Badlas.docx
 │   ├── data_quality_report.pdf
 │   ├── data_dictionary.md
 │   ├── feature_dictionary.csv            # Week 2 — full feature catalogue
@@ -56,12 +62,14 @@ bfsi-week1/
 ├── src/
 │   ├── __init__.py
 │   ├── config.py                         # Week 2 — central constants & seeds
+│   ├── credit_scoring.py                 # Week 3 — WoE, scorecard points, policy & fairness
 │   ├── features.py                       # Week 2 — stateless feature functions
 │   ├── pipeline.py                       # Week 2 — sklearn preprocessing pipelines
 │   ├── splits.py                         # Week 2 — train/val/test split helpers
 │   └── data_checks.py                    # Week 1 — data audit script
 ├── tests/
 │   ├── __init__.py
+│   ├── test_credit_scoring.py            # Week 3 — WoE, points & model bundle tests
 │   └── test_no_future_peeking.py         # Week 2 — leakage regression test
 ├── requirements.txt
 ├── .gitignore
@@ -230,7 +238,7 @@ pip install -r requirements.txt
 
 ---
 
-## Running the Week 2 Notebooks
+## Running the Notebooks
 
 ```bash
 jupyter lab
@@ -246,12 +254,23 @@ jupyter lab
 
 ## Week 3 — Credit Risk Modeling Summary
 
-- **Module:** `src/credit_scoring.py` (`WOE`, `to_points`, `ranking_metrics`, `risk_bands`, `policy_eval`, `fairness_by_age`)
-- **Models compared on `X_sel` (10,000 rows):** Dummy (`0.5000` AUC), Logistic Regression (`0.8540` AUC), WoE Scorecard (`0.8283` AUC), Random Forest (`0.8651` AUC), XGBoost (`0.8655` AUC — selected champion)
+| Deliverable | File |
+|---|---|
+| Reusable WoE, scorecard points, policy & fairness helpers | `src/credit_scoring.py` |
+| End-to-end credit modeling notebook (executed) | `notebooks/05_credit_modeling.ipynb` |
+| Frozen XGBoost + Platt sigmoid calibrator bundle | `models/credit_model.joblib` |
+| Full evaluation, policy, SHAP, fairness & exercises report | `reports/week3/week3_credit_modeling_report.md` |
+| Weekly progress report | `reports/Week3_Progress_Report_Arpit_Badlas.docx` |
+| Unit & model-bundle tests | `tests/test_credit_scoring.py` |
+
+- **Models compared on `X_sel` (10,000 rows):** Dummy (`0.5000` AUC), Logistic Regression (`0.8540` AUC), WoE Scorecard (`0.8283` AUC), Random Forest (`0.8651` AUC), **XGBoost (`0.8655` AUC — selected champion)**
 - **Calibration (`X_cal` → `X_pol`):** Platt sigmoid (`0.04911` Brier) selected over raw (`0.04912`) and isotonic (`0.04915`)
+- **Policy (`X_pol`, `EAD=100,000`, `LGD=0.45`, max 5% event rate):** `threshold = 0.40` (`96.63%` approval, `4.97%` approved event rate)
 - **Frozen `X_test` (30,000 rows, evaluated once):** ROC-AUC `0.8635`, Gini `0.7270`, KS `0.5759`, PR-AUC `0.3881`, AP `0.3884`, Brier `0.0494`
-- **Saved bundle:** `models/credit_model.joblib`
-- **Reports & plots:** `reports/week3/` and `reports/Week3_Progress_Report_Arpit_Badlas.docx`
+
+```bash
+pytest tests/ -v
+```
 
 ---
 
@@ -262,4 +281,4 @@ jupyter lab
 - No real customer data is used. The PaySim dataset is synthetic.
 - No credentials or API keys are stored in notebooks or source files.
 - The two datasets (credit and fraud) are analysed independently and are never joined.
-- The test set is **sealed** — it must not be inspected or scored against until the final evaluation in Week 5/6.
+- For Credit Risk, `X_test` was kept locked during development and evaluated once after freezing the model, calibrator, and cutoff; for Fraud Detection, the test set remains sealed until Week 5/6.
